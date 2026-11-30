@@ -494,10 +494,6 @@ ImgTag:
   branch: master
   path: extensions/ImgTag
   repo_url: https://github.com/lihaohong6/ImgTag
-ImportDump:
-  branch: main
-  path: extensions/ImportDump
-  repo_url: https://github.com/miraheze/ImportDump
 IncidentReporting:
   branch: main
   path: extensions/IncidentReporting
@@ -975,6 +971,10 @@ RequestCustomDomain:
   branch: main
   path: extensions/RequestCustomDomain
   repo_url: https://github.com/miraheze/RequestCustomDomain
+RequestImport:
+  branch: main
+  path: extensions/RequestImport
+  repo_url: https://github.com/miraheze/RequestImport
 RevisionSlider:
   branch: _branch_
   path: extensions/RevisionSlider
