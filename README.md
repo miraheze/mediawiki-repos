@@ -16,7 +16,7 @@ example_repo:
   removed: true
   recurse_submodules: false
   shallow_submodules: true
-  versions: '1.46, 1.47'
+  versions: '1.47, 1.48'
 ```
 
 ### Parameters
