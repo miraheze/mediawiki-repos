@@ -1278,11 +1278,6 @@ UserFunctions:
   branch: _branch_
   path: extensions/UserFunctions
   repo_url: https://github.com/wikimedia/mediawiki-extensions-UserFunctions
-UserPageEditProtection:
-  branch: _branch_
-  path: extensions/UserPageEditProtection
-  repo_url: https://github.com/wikimedia/mediawiki-extensions-UserPageEditProtection
-  versions: '1.46'
 UserProfileV2:
   branch: main
   path: extensions/UserProfileV2
