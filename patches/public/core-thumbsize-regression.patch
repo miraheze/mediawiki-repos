@@ -1,0 +1,39 @@
+From 87269e9cd4bd8d0672374fd361e6d142c018a518 Mon Sep 17 00:00:00 2001
+From: SomeRandomDeveloper <git@srd.dev>
+Date: Tue, 8 Dec 2026 01:14:29 +0100
+Subject: [PATCH] Output: Determine thumbsize class based on default thumbnail
+ size
+
+The code used to assume that 250px is the default thumbnail size. This
+may be the case on WMF wikis, but not third party ones which use a
+different default thumbnail size, e.g. because they want to keep the
+default from MW < 1.46.
+
+Bug: T448042
+Follows-Up: Ia1253b2c437a55425ab6ad1c35f0974b6479742c
+Change-Id: I6d1391c377a99c7d8ce103c06b5d6f9fe25c67d8
+---
+ includes/Output/OutputPage.php | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/includes/Output/OutputPage.php b/includes/Output/OutputPage.php
+index 9f7ed7a2f5c..635d45d7275 100644
+--- a/includes/Output/OutputPage.php
++++ b/includes/Output/OutputPage.php
+@@ -3806,9 +3806,11 @@ class OutputPage extends ContextSource {
+ 		$lookupService = $services->getUserOptionsLookup();
+ 		$user = $this->getUser();
+ 		$thumbnailIndex = $lookupService->getOption( $user, 'thumbsize' );
++		$defaultIndex = $lookupService->getDefaultOption( 'thumbsize' );
+ 		$thumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$thumbnailIndex] ?? 250;
+-		$thumbValue = $thumbnailSize === 250 ? 'standard' : (
+-			$thumbnailSize < 250 ? 'small' : 'large'
++		$defaultThumbnailSize = $config->get( MainConfigNames::ThumbLimits )[$defaultIndex] ?? 250;
++		$thumbValue = $thumbnailSize === $defaultThumbnailSize ? 'standard' : (
++			$thumbnailSize < $defaultThumbnailSize ? 'small' : 'large'
+ 		);
+ 
+ 		// Combine the classes from different sources, and convert to a string, which is needed below
+-- 
+2.56.1
+
