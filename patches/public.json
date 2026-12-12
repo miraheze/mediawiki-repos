@@ -47,12 +47,5 @@
 		"versions": [ "all" ],
 		"path": "extensions/Tilesheets",
 		"failureStrategy": "abort"
-	},
-	{
-		"file": "apex-explicit-menus.patch",
-		"public": true,
-		"versions": [ "all" ],
-		"path": "skins/apex",
-		"failureStrategy": "abort"
 	}
 ]
