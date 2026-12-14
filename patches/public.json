@@ -42,6 +42,13 @@
 		"failureStrategy": "abort"
 	},
 	{
+		"file": "datamaps-json-schema-v6.patch",
+		"public": true,
+		"versions": [ "all" ],
+		"path": "extensions/DataMaps",
+		"failureStrategy": "abort"
+	},
+	{
 		"file": "tilesheets-T15614.patch",
 		"public": true,
 		"versions": [ "all" ],
