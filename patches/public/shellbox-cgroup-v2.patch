@@ -142,7 +142,7 @@ index 5c05e8b..5e32740 100644
 +
 +	UNIT_NAME="mediawiki-shellbox-$$"
 +	set +e
-+	systemd-run --quiet --scope --unit="$UNIT_NAME" "${SYSTEMD_PROPS[@]}" /bin/bash -c "$1" 3>&-
++	systemd-run --quiet --collect --scope --unit="$UNIT_NAME" "${SYSTEMD_PROPS[@]}" /bin/bash -c "$1" 3>&-
  	STATUS="$?"
 -	if [ "$STATUS" == 124 ]; then
 +	set -e
