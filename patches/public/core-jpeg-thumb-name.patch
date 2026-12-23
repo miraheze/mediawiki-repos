@@ -1,0 +1,27 @@
+From 3261f35abd1f07456fac8930d515486dd991b262 Mon Sep 17 00:00:00 2001
+From: Peter Li <lihaohong6@gmail.com>
+Date: Wed, 23 Dec 2026 16:31:49 -0500
+Subject: Fix thumbnailing failure due to inconsistent normalization
+
+https://phabricator.wikimedia.org/T450119
+
+---
+ includes/FileRepo/File/File.php | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/includes/FileRepo/File/File.php b/includes/FileRepo/File/File.php
+index b0cdda6985d..2efeb8ee41b 100644
+--- a/includes/FileRepo/File/File.php
++++ b/includes/FileRepo/File/File.php
+@@ -1213,7 +1213,7 @@ abstract class File implements MediaHandlerState {
+ 		}
+ 		$sourcePart = $this->getSourcePartOfThumbName( $flags );
+ 		$sourceExt = $this->getExtension();
+-		$thumbExt = FileBackend::extensionFromPath( $name );
++		$thumbExt = self::normalizeExtension( FileBackend::extensionFromPath( $name ) );
+ 		if ( $sourceExt !== $thumbExt ) {
+ 			$nameWithoutThumbExt = substr( $name, 0, -strlen( ".$thumbExt" ) );
+ 		} else {
+-- 
+2.56.1
+
