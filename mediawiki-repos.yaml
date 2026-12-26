@@ -1176,6 +1176,10 @@ ThemeToggle:
   branch: _branch_
   path: extensions/ThemeToggle
   repo_url: https://github.com/wikimedia/mediawiki-extensions-ThemeToggle
+Thumbro:
+  branch: main
+  path: extensions/Thumbro
+  repo_url: https://github.com/StarCitizenTools/mediawiki-extensions-Thumbro
 Tilesheets:
   branch: master
   path: extensions/Tilesheets
